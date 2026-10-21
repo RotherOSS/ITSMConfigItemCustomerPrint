@@ -33,7 +33,6 @@ use Kernel::System::VariableCheck qw(IsArrayRefWithData);
 
 our $ObjectManagerDisabled = 1;
 
-use Data::Dumper;
 sub new {
     my ( $Type, %Param ) = @_;
 
@@ -66,7 +65,7 @@ sub Run {
     }
 
     # get needed objects
-    my $FAQObject = $Kernel::OM->Get('Kernel::System::FAQ');
+    my $FAQObject        = $Kernel::OM->Get('Kernel::System::FAQ');
     my $ConfigItemObject = $Kernel::OM->Get('Kernel::System::ITSMConfigItem');
     my $ConfigObject     = $Kernel::OM->Get('Kernel::Config');
 
@@ -152,27 +151,27 @@ sub Run {
     my %LinkData;
     my $Permission;
     if ( $LinkListWithData && ref $LinkListWithData eq 'HASH' && %{$LinkListWithData} ) {
-        for my $LinkObjectType (keys %{$LinkListWithData}) {
-            for my $LinkRelationType (keys %{$LinkListWithData->{$LinkObjectType}}) {
-                for my $LinkDirection (keys %{$LinkListWithData->{$LinkObjectType}->{$LinkRelationType}}) {
-                    for my $LinkObjectID (keys %{$LinkListWithData->{$LinkObjectType}->{$LinkRelationType}->{$LinkDirection}}) {
-                        if ($LinkObjectType eq 'Ticket') {
+        for my $LinkObjectType ( keys %{$LinkListWithData} ) {
+            for my $LinkRelationType ( keys %{ $LinkListWithData->{$LinkObjectType} } ) {
+                for my $LinkDirection ( keys %{ $LinkListWithData->{$LinkObjectType}->{$LinkRelationType} } ) {
+                    for my $LinkObjectID ( keys %{ $LinkListWithData->{$LinkObjectType}->{$LinkRelationType}->{$LinkDirection} } ) {
+                        if ( $LinkObjectType eq 'Ticket' ) {
                             $Permission = $Kernel::OM->Get('Kernel::System::Ticket')->CustomerPermission(
                                 Type     => 'ro',
                                 TicketID => $LinkObjectID,
                                 LogNo    => 1,
-                                UserID  => $Self->{UserID},
+                                UserID   => $Self->{UserID},
                             );
                         }
-                        elsif ($LinkObjectType eq 'ITSMConfigItem') {
+                        elsif ( $LinkObjectType eq 'ITSMConfigItem' ) {
                             $Permission = $Kernel::OM->Get('Kernel::System::ITSMConfigItem')->CustomerPermission(
-                                Type     => 'ro',
+                                Type         => 'ro',
                                 ConfigItemID => $LinkObjectID,
-                                LogNo    => 1,
-                                UserID  => $Self->{UserID},
+                                LogNo        => 1,
+                                UserID       => $Self->{UserID},
                             );
                         }
-                        elsif ($LinkObjectType eq 'FAQ') {
+                        elsif ( $LinkObjectType eq 'FAQ' ) {
                             my $FAQ = $LinkListWithData->{$LinkObjectType}->{$LinkRelationType}->{$LinkDirection}->{$LinkObjectID};
 
                             # get interface state list
@@ -180,27 +179,28 @@ sub Run {
                                 Types  => $ConfigObject->Get('FAQ::Customer::StateTypes'),
                                 UserID => $Self->{UserID},
                             );
+
                             # get authorized categories
                             my $CategoryPermission = $Kernel::OM->Get('Kernel::System::FAQ')->CheckCategoryCustomerPermission(
                                 CustomerUser => $Self->{UserLogin},
                                 CategoryID   => $FAQ->{CategoryID},
-                                UserID  => $Self->{UserID},
+                                UserID       => $Self->{UserID},
                             );
                             $Permission = $CategoryPermission && $FAQ->{Approved} && $InterfaceStates->{ $FAQ->{StateTypeID} };
                         }
-                        if (!$Permission) {
+                        if ( !$Permission ) {
                             delete $LinkListWithData->{$LinkObjectType}->{$LinkRelationType}->{$LinkDirection}->{$LinkObjectID};
                         }
                     }
-                    if (!%{$LinkListWithData->{$LinkObjectType}->{$LinkRelationType}->{$LinkDirection}}) {
+                    if ( !%{ $LinkListWithData->{$LinkObjectType}->{$LinkRelationType}->{$LinkDirection} } ) {
                         delete $LinkListWithData->{$LinkObjectType}->{$LinkRelationType}->{$LinkDirection};
                     }
                 }
-                if (!%{$LinkListWithData->{$LinkObjectType}->{$LinkRelationType}}) {
+                if ( !%{ $LinkListWithData->{$LinkObjectType}->{$LinkRelationType} } ) {
                     delete $LinkListWithData->{$LinkObjectType}->{$LinkRelationType};
                 }
             }
-            if (!%{$LinkListWithData->{$LinkObjectType}}) {
+            if ( !%{ $LinkListWithData->{$LinkObjectType} } ) {
                 delete $LinkListWithData->{$LinkObjectType};
             }
         }
@@ -994,13 +994,13 @@ sub _PDFOutputBacklinks {
         my $LinkedConfigItems = [];
         for my $Link ( $AllLinkedConfigItems->@* ) {
             my $Permission = $Kernel::OM->Get('Kernel::System::ITSMConfigItem')->CustomerPermission(
-                Type     => 'ro',
+                Type         => 'ro',
                 ConfigItemID => $Link->{ConfigItemID},
-                LogNo    => 1,
-                UserID  => $Self->{UserID},
+                LogNo        => 1,
+                UserID       => $Self->{UserID},
             );
             if ($Permission) {
-                push @{ $LinkedConfigItems}, $Link;
+                push @{$LinkedConfigItems}, $Link;
             }
         }
 
