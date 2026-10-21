@@ -65,7 +65,6 @@ sub Run {
     }
 
     # get needed objects
-    my $FAQObject        = $Kernel::OM->Get('Kernel::System::FAQ');
     my $ConfigItemObject = $Kernel::OM->Get('Kernel::System::ITSMConfigItem');
     my $ConfigObject     = $Kernel::OM->Get('Kernel::Config');
 
@@ -172,7 +171,7 @@ sub Run {
                             );
                         }
                         elsif ( $LinkObjectType eq 'FAQ' ) {
-                            my $FAQ = $LinkListWithData->{$LinkObjectType}->{$LinkRelationType}->{$LinkDirection}->{$LinkObjectID};
+                            my $FAQObject = $Kernel::OM->Get('Kernel::System::FAQ');
 
                             # get interface state list
                             my $InterfaceStates = $FAQObject->StateTypeList(
@@ -180,8 +179,10 @@ sub Run {
                                 UserID => $Self->{UserID},
                             );
 
+                            my $FAQ = $LinkListWithData->{$LinkObjectType}->{$LinkRelationType}->{$LinkDirection}->{$LinkObjectID};
+
                             # get authorized categories
-                            my $CategoryPermission = $Kernel::OM->Get('Kernel::System::FAQ')->CheckCategoryCustomerPermission(
+                            my $CategoryPermission = $FAQObject->CheckCategoryCustomerPermission(
                                 CustomerUser => $Self->{UserLogin},
                                 CategoryID   => $FAQ->{CategoryID},
                                 UserID       => $Self->{UserID},
