@@ -48,6 +48,7 @@
                 <label>[% Translate("Last Changed") | html %]:</label><p class="Value">[% Data.ChangeTime | Localize("TimeLong") %]</p>
             </div>
 [% RenderBlockEnd("LastChangedTime") %]
+# Rother OSS / ITSMConfigItemCustomerPrint
             <div class="ActionRow">
                 <ul class="Actions">
 [% RenderBlockStart("Menu") %]
@@ -59,6 +60,7 @@
 [% RenderBlockEnd("Menu") %]
                 </ul>
             </div>
+# EO ITSMConfigItemCustomerPrint
         </div>
     </div>
     <div id='oooMainBox'>

@@ -95,6 +95,7 @@ sub Run {
         );
     }
 
+# Rother OSS / ITSMConfigItemCustomerPrint
     # run config item menu modules
     if ( ref $ConfigObject->Get('ITSMConfigItem::CustomerFrontend::MenuModule') eq 'HASH' ) {
         my %Menus   = %{ $ConfigObject->Get('ITSMConfigItem::CustomerFrontend::MenuModule') };
@@ -135,7 +136,7 @@ sub Run {
             }
         }
     }
-
+# EO ITSMConfigItemCustomerPrint
     # set incident signal
     my %InciSignals = (
         Translatable('operational') => 'greenled',
