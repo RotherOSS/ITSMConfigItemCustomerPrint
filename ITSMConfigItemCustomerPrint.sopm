@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<otobo_package version="1.1">
+    <Name>ITSMConfigItemCustomerPrint</Name>
+    <Version>0.0.0</Version>
+    <Framework>11.1.x</Framework>
+    <Vendor>Rother OSS GmbH</Vendor>
+    <URL>https://otobo.io/</URL>
+    <License>GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007</License>
+    <Description Lang="en">Provides the customer user with the ability to print authorized config items as well as their authorized links and backlinks</Description>
+    <Filelist>
+        <File Permission="660" Location="Custom/Kernel/Modules/CustomerITSMConfigItemZoom.pm" />
+        <File Permission="660" Location="Custom/Kernel/Output/HTML/Templates/Standard/CustomerITSMConfigItemZoom.tt" />
+        <File Permission="660" Location="Kernel/Config/Files/XML/ITSMConfigItemCustomerPrint.xml" />
+        <File Permission="660" Location="Kernel/Modules/CustomerITSMConfigItemPrint.pm" />
+    </Filelist>
+</otobo_package>
