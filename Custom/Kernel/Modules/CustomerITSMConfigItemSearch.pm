@@ -259,7 +259,10 @@ sub Run {
 
         # get search params from web request
         my %GetParam;
+# Rother OSS / ITSMConfigItemCustomerPrint
+#        for my $SearchParam (qw(Number Name)) {
         for my $SearchParam (qw(Number Name ResultForm)) {
+# EO ITSMConfigItemCustomerPrint
 
             # fetch single value params
             $GetParam{$SearchParam} = $ParamObject->GetParam( Param => $SearchParam );
@@ -513,8 +516,62 @@ sub Run {
 
         my $Total = scalar @OriginalViewableConfigItems;
 
-
-
+# Rother OSS / ITSMConfigItemCustomerPrint
+#
+#        my $StartHit = $ParamObject->GetParam( Param => 'StartHit' ) || 1;
+#
+#        my @ViewableConfigItems = $ConfigItemObject->ConfigItemSearch(
+#            %SearchConfig,
+#            Limit  => $StartHit + $PageShown - 1,
+#            Result => 'ARRAY',
+#        );
+#
+#        %PageNav = $LayoutObject->PageNavBar(
+#            Limit     => 10000,
+#            StartHit  => $StartHit,
+#            PageShown => $PageShown,
+#            AllHits   => scalar @OriginalViewableConfigItems,
+#            Action    => 'Action=CustomerITSMConfigItemSearch',
+#            Link      => $LinkPage,
+#            IDPrefix  => 'CustomerITSMConfigItemSearch',
+#        );
+#
+#        # TODO Maybe there is a more elegant way to do this?
+#        $Self->{Filter}  = $Filter;
+#        $Self->{Filters} = \%Filters;
+#
+#        # show config items
+#        my $ConfigItemListHTML = $LayoutObject->ITSMConfigItemListShow(
+#            Filter                => $Filter,
+#            ConfigItemIDs         => \@ViewableConfigItems,
+#            OriginalConfigItemIDs => \@OriginalViewableConfigItems,
+#            Action                => $Self->{Action},
+#            LinkPage              => $LinkPage,
+#            LinkSort              => $LinkSort,
+#            EnableColumnFilter    => 0,
+#            View                  => $View,
+#            Total                 => $Total,
+#            OrderBy               => $OrderBy,
+#            SortBy                => $SortBy,
+#            Env                   => $Self,
+#            Frontend              => 'Customer',
+#
+#            # do not print the result earlier, but return complete content
+#            Output => 1,
+#        );
+#
+#        $LayoutObject->Block(
+#            Name => 'SearchResult',
+#            Data => {
+#                ITSMConfigItemListHTML => $ConfigItemListHTML,
+#            },
+#        );
+#
+#        if ( defined $ConfigObject->Get("CustomerFrontend::Module")->{"CustomerITSMConfigItemSearch"} ) {
+#            $LayoutObject->Block(
+#                Name => 'SearchBox',
+#            );
+#        }
 
         # get the confconfig item dynamic fields for CSV display
         my $CSVDynamicField = $Kernel::OM->Get('Kernel::System::DynamicField')->DynamicFieldListGet(
@@ -861,7 +918,6 @@ sub Run {
             );
         }
         else {
-
             my $StartHit = $ParamObject->GetParam( Param => 'StartHit' ) || 1;
 
             my @ViewableConfigItems = $ConfigItemObject->ConfigItemSearch(
@@ -916,12 +972,8 @@ sub Run {
                     Name => 'SearchBox',
                 );
             }
-
-
         }
-
-
-
+# EO ITSMConfigItemCustomerPrint        
     }
     elsif ( !$Self->{Subaction} ) {
 
@@ -1164,7 +1216,7 @@ sub Run {
                 },
             );
         }
-
+# Rother OSS / ITSMConfigItemCustomerPrint
         my $ResultFormOptionStrg = $LayoutObject->BuildSelection(
             Data => {
                 Normal => Translatable('Normal'),
@@ -1183,6 +1235,7 @@ sub Run {
                 ResultFormOptionStrg => $ResultFormOptionStrg,
             },
         );
+# EO ITSMConfigItemCustomerPrint
     }
     else {
         my $Output = $LayoutObject->CustomerHeader(
