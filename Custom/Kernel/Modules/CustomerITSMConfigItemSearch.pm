@@ -4,6 +4,8 @@
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
 # Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
 # --
+# $origin: otobo - e8262582c4decde94ae52c8e116a79a74dbac6f3 - Kernel/Modules/CustomerITSMConfigItemSearch.pm
+# --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
 # Foundation, either version 3 of the License, or (at your option) any later version.
@@ -257,7 +259,7 @@ sub Run {
 
         # get search params from web request
         my %GetParam;
-        for my $SearchParam (qw(Number Name OutputType)) {
+        for my $SearchParam (qw(Number Name ResultForm)) {
 
             # fetch single value params
             $GetParam{$SearchParam} = $ParamObject->GetParam( Param => $SearchParam );
@@ -523,9 +525,9 @@ sub Run {
 
         # CSV/Excel output
         if (
-            $GetParam{OutputType} eq 'CSV'
+            $GetParam{ResultForm} eq 'CSV'
             ||
-            $GetParam{OutputType} eq 'Excel'
+            $GetParam{ResultForm} eq 'Excel'
             )
         {
             # create head (actual head and head for data fill)
@@ -548,18 +550,14 @@ sub Run {
             CONFIGITEMID:
             for my $ConfigItemID (@OriginalViewableConfigItems) {
 
-                use Data::Dumper;
-                print STDERR Dumper $Config;
                 # check for access rights
                 my $HasAccess = $ConfigItemObject->CustomerPermission(
                     ConfigItemID => $ConfigItemID,
                     UserID => $Self->{UserID},
                     LogNo        => 1,
                 );
-                print STDERR "************\nHasAccess = '$HasAccess'\nENTER PERMISSION\n*************\n";
 
                 next CONFIGITEMID if !$HasAccess;
-                print STDERR "************\nEXIT PERMISSION\n*************\n";
 
                 # get version
                 my $LastVersion = $ConfigItemObject->ConfigItemGet(
@@ -644,7 +642,7 @@ sub Run {
 
             my $CSVObject      = $Kernel::OM->Get('Kernel::System::CSV');
             my $CurSysDTObject = $Kernel::OM->Create('Kernel::System::DateTime');
-            if ( $GetParam{OutputType} eq 'CSV' ) {
+            if ( $GetParam{ResultForm} eq 'CSV' ) {
 
                 # Assemble CSV data.
                 my $CSV = $CSVObject->Array2CSV(
@@ -665,7 +663,7 @@ sub Run {
                     Content     => $CSV,
                 );
             }
-            elsif ( $GetParam{OutputType} eq 'Excel' ) {
+            elsif ( $GetParam{ResultForm} eq 'Excel' ) {
 
                 # Assemble Excel data.
                 my $Excel = $CSVObject->Array2CSV(
@@ -689,7 +687,7 @@ sub Run {
         }
 
         # print PDF output
-        elsif ( $GetParam{OutputType} eq 'Print' ) {
+        elsif ( $GetParam{ResultForm} eq 'Print' ) {
 
             my @PDFData;
 
@@ -1167,22 +1165,22 @@ sub Run {
             );
         }
 
-        my $OutputTypeOptionStrg = $LayoutObject->BuildSelection(
+        my $ResultFormOptionStrg = $LayoutObject->BuildSelection(
             Data => {
                 Normal => Translatable('Normal'),
                 Print  => Translatable('Print'),
                 CSV    => Translatable('CSV'),
                 Excel  => Translatable('Excel'),
             },
-            Name       => 'OutputType',
-            SelectedID => $ParamObject->GetParam( Param => 'OutputType' ) || 'Normal',
+            Name       => 'ResultForm',
+            SelectedID => $ParamObject->GetParam( Param => 'ResultForm' ) || 'Normal',
             Class      => 'Modernize',
         );
 
         $LayoutObject->Block(
-            Name => 'OutputType',
+            Name => 'ResultForm',
             Data => {
-                OutputTypeOptionStrg => $OutputTypeOptionStrg,
+                ResultFormOptionStrg => $ResultFormOptionStrg,
             },
         );
     }
