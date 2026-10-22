@@ -573,13 +573,6 @@ sub Run {
 #            );
 #        }
 
-        # get the confconfig item dynamic fields for CSV display
-        my $CSVDynamicField = $Kernel::OM->Get('Kernel::System::DynamicField')->DynamicFieldListGet(
-            Valid       => 1,
-            ObjectType  => ['ITSMConfigItem'],
-            FieldFilter => $Config->{SearchCSVDynamicField} || {},
-        );
-
         # CSV/Excel output
         if (
             $GetParam{ResultForm} eq 'CSV'
@@ -587,6 +580,14 @@ sub Run {
             $GetParam{ResultForm} eq 'Excel'
             )
         {
+
+            # get the config item dynamic fields for CSV display
+            my $CSVDynamicField = $Kernel::OM->Get('Kernel::System::DynamicField')->DynamicFieldListGet(
+                Valid       => 1,
+                ObjectType  => ['ITSMConfigItem'],
+                FieldFilter => $Config->{SearchCSVDynamicField} || {},
+            );
+
             # create head (actual head and head for data fill)
             my @TmpCSVHead = @{ $Config->{SearchCSVData} };
             my @CSVHead    = @{ $Config->{SearchCSVData} };
