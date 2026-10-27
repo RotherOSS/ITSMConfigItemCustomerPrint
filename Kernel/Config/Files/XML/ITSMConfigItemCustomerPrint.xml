@@ -71,6 +71,13 @@
             <Item ValueType="String" ValueRegex="">ro</Item>
         </Value>
     </Setting>
+    <Setting Name="ITSMConfigItem::Frontend::CustomerITSMConfigItemSearch###OutputSelection" Required="1" Valid="1">
+        <Description Translatable="1">Enables output selection of the search result for the customer interface.</Description>
+        <Navigation>Frontend::Customer::ITSMConfigItem::OutputSelection</Navigation>
+        <Value>
+            <Item ValueType="Checkbox">1</Item>
+        </Value>
+    </Setting>
     <Setting Name="ITSMConfigItem::Frontend::CustomerITSMConfigItemSearch###SearchCSVData" Required="1" Valid="1">
         <Description Translatable="1">Data used to export the search result in CSV format for the customer interface.</Description>
         <Navigation>Frontend::Customer::View::ITSMConfigItemSearch</Navigation>

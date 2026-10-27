@@ -1218,24 +1218,26 @@ sub Run {
             );
         }
 # Rother OSS / ITSMConfigItemCustomerPrint
-        my $ResultFormOptionStrg = $LayoutObject->BuildSelection(
-            Data => {
-                Normal => Translatable('Normal'),
-                Print  => Translatable('Print'),
-                CSV    => Translatable('CSV'),
-                Excel  => Translatable('Excel'),
-            },
-            Name       => 'ResultForm',
-            SelectedID => $ParamObject->GetParam( Param => 'ResultForm' ) || 'Normal',
-            Class      => 'Modernize',
-        );
+        if ($Config->{OutputSelection}) {
+            my $ResultFormOptionStrg = $LayoutObject->BuildSelection(
+                Data => {
+                    Normal => Translatable('Normal'),
+                    Print  => Translatable('Print'),
+                    CSV    => Translatable('CSV'),
+                    Excel  => Translatable('Excel'),
+                },
+                Name       => 'ResultForm',
+                SelectedID => $ParamObject->GetParam( Param => 'ResultForm' ) || 'Normal',
+                Class      => 'Modernize',
+            );
 
-        $LayoutObject->Block(
-            Name => 'ResultForm',
-            Data => {
-                ResultFormOptionStrg => $ResultFormOptionStrg,
-            },
-        );
+            $LayoutObject->Block(
+                Name => 'ResultForm',
+                Data => {
+                    ResultFormOptionStrg => $ResultFormOptionStrg,
+                },
+            );
+        }
 # EO ITSMConfigItemCustomerPrint
     }
     else {
