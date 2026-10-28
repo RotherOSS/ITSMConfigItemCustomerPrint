@@ -45,6 +45,20 @@ ITSM.Customer.ConfigItem.Print = (function (TargetNS) {
             return false;
         });
 
+        // more button toggle further actions on click
+        $('.ooofo-more_v').on('click', function() {
+            if ( $(window).width() > 519 ) {
+                $('#oooMore').css({top: 80, right: 40}).toggle();
+            }
+            else {
+                $('#oooMore').css({top: 0, left: 0}).toggle();
+            }
+        });
+
+        // close on click
+        $(".oooClose").on('click', function() {
+            $(this).parent().parent('.oooWidget').hide();
+        });
     };
 
     Core.Init.RegisterNamespace(TargetNS, 'APP_MODULE');

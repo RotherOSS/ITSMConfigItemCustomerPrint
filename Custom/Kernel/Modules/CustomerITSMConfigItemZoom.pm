@@ -31,6 +31,9 @@ use List::Util qw(any);
 
 # OTOBO modules
 use Kernel::Language qw(Translatable);
+# Rother OSS / ITSMConfigItemCustomerPrint
+use Kernel::System::VariableCheck qw(:all);
+# EO ITSMConfigItemCustomerPrint
 
 our $ObjectManagerDisabled = 1;
 
@@ -96,14 +99,21 @@ sub Run {
     }
 
 # Rother OSS / ITSMConfigItemCustomerPrint
-    if ($ConfigObject->Get('CustomerFrontend::Module')->{CustomerITSMConfigItemPrint}) {
+    my $FurtherActions = $ConfigObject->Get('ITSMConfigItem::CustomerFrontend::FurtherActions');
+    if (IsHashRefWithData($FurtherActions)) {
         $LayoutObject->Block(
-            Name => 'ConfigItemPrint',
-            Data => {
-                ConfigItemID  => $ConfigItemID,
-                VersionID     => $VersionID,
-            },
+            Name => 'FurtherActionsMenu',
         );
+        for my $FurtherActionKey (keys %{$FurtherActions}) {
+            $LayoutObject->Block(
+                Name => 'FurtherAction',
+                Data => {
+                    ConfigItemID  => $ConfigItemID,
+                    VersionID     => $VersionID,
+                    FurtherAction => $FurtherActions->{$FurtherActionKey}
+                },
+            );
+        }
     }
 # EO ITSMConfigItemCustomerPrint
 

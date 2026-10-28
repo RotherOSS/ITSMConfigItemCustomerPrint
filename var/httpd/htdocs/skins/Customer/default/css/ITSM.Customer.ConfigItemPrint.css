@@ -13,7 +13,12 @@ You should have received a copy of the GNU General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
 */
 
-.SubHeader {
-    display: grid;
-    grid-template-columns: 1fr auto;
+#FurtherActionsX {
+    display: block !important;
+}
+
+.ooofo-more_v {
+    margin-top: 8px;
+    margin-left: 12px;
+    cursor: pointer;
 }
