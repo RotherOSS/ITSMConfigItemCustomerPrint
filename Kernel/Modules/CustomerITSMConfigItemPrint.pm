@@ -57,7 +57,7 @@ sub Run {
     my $LayoutObject = $Kernel::OM->Get('Kernel::Output::HTML::Layout');
 
     # check needed stuff
-    if ( !$ConfigItemID || !$VersionID ) {
+    if ( !$ConfigItemID ) {
         return $LayoutObject->CustomerErrorScreen(
             Message => Translatable('No ConfigItemID is given!'),
             Comment => Translatable('Please contact the administrator.'),
