@@ -18,14 +18,33 @@
 <div id='oooContent' class='ARIARoleMain'>
     [% Data.StyleClasses %]
     <div id='oooHeader'>
-        <div class='oooWithSub'>
-            <h2 title="[% Data.Name | html %]">[% Data.Name | html %]</h2>
+# Rother OSS / ITSMConfigItemCustomerPrint
+#        <div class='oooWithSub'>
+#            <h2 title="[% Data.Name | html %]">[% Data.Name | html %]</h2>
+#[% RenderBlockStart("FullSub") %]
+#            <p class="ooo12g" title="[% Translate(Data.Class) | html %]#[% Data.Number | html %]">[% Translate(Data.Class) | html %]#[% Data.Number | html %]</p>
+#[% RenderBlockEnd("FullSub") %]
+#[% RenderBlockStart("ClassSub") %]
+#            <p class="ooo12g" title="[% Translate(Data.Class) | html %]">[% Translate(Data.Class) | html %]</p>
+#[% RenderBlockEnd("ClassSub") %]
+        <div class="SubHeader">
+            <div class='oooWithSub'>
+                <h2 title="[% Data.Name | html %]">[% Data.Name | html %]</h2>
 [% RenderBlockStart("FullSub") %]
-            <p class="ooo12g" title="[% Translate(Data.Class) | html %]#[% Data.Number | html %]">[% Translate(Data.Class) | html %]#[% Data.Number | html %]</p>
+                <p class="ooo12g" title="[% Translate(Data.Class) | html %]#[% Data.Number | html %]">[% Translate(Data.Class) | html %]#[% Data.Number | html %]</p>
 [% RenderBlockEnd("FullSub") %]
 [% RenderBlockStart("ClassSub") %]
-            <p class="ooo12g" title="[% Translate(Data.Class) | html %]">[% Translate(Data.Class) | html %]</p>
+                <p class="ooo12g" title="[% Translate(Data.Class) | html %]">[% Translate(Data.Class) | html %]</p>
 [% RenderBlockEnd("ClassSub") %]
+            </div>
+            <div>
+[% RenderBlockStart("ConfigItemPrint") %]
+                <a href="[% Env("Baselink") %]Action=CustomerITSMConfigItemPrint;ConfigItemID=[% Data.ConfigItemID | html %];VersionID=[% Data.VersionID | html %]" Class="AsPopup PopupType_ConfigItemAction">
+                    <button class="DontPrint oooM"><span>[% Translate("Print") | html %]</button>
+                </a>
+[% RenderBlockEnd("ConfigItemPrint") %]
+            </div>
+# EO ITSMConfigItemCustomerPrint
         </div>
         <div id='CIInfoBar'>
 [% RenderBlockStart("DeploymentState") %]
@@ -48,19 +67,6 @@
                 <label>[% Translate("Last Changed") | html %]:</label><p class="Value">[% Data.ChangeTime | Localize("TimeLong") %]</p>
             </div>
 [% RenderBlockEnd("LastChangedTime") %]
-# Rother OSS / ITSMConfigItemCustomerPrint
-            <div class="ActionRow">
-                <ul class="Actions">
-[% RenderBlockStart("Menu") %]
-[% RenderBlockStart("MenuItem") %]
-                    <li>
-                        <a href="[% Env("Baselink") %][% Data.Link | Interpolate %]" id="Menu[% Data.MenuID | html %]" class="[% Data.MenuClass | html %]" title="[% Translate(Data.Description) | html %]">[% Translate(Data.Name) | html %]</a>
-                    </li>
-[% RenderBlockEnd("MenuItem") %]
-[% RenderBlockEnd("Menu") %]
-                </ul>
-            </div>
-# EO ITSMConfigItemCustomerPrint
         </div>
     </div>
     <div id='oooMainBox'>

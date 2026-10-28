@@ -96,47 +96,17 @@ sub Run {
     }
 
 # Rother OSS / ITSMConfigItemCustomerPrint
-    # run config item menu modules
-    if ( ref $ConfigObject->Get('ITSMConfigItem::CustomerFrontend::MenuModule') eq 'HASH' ) {
-        my %Menus   = %{ $ConfigObject->Get('ITSMConfigItem::CustomerFrontend::MenuModule') };
-        my $Counter = 0;
-        for my $Menu ( sort keys %Menus ) {
-
-            # load module
-            if ( $Kernel::OM->Get('Kernel::System::Main')->Require( $Menus{$Menu}->{Module} ) ) {
-
-                my $Object = $Menus{$Menu}->{Module}->new(
-                    %{$Self},
-                    ConfigItemID => $Self->{ConfigItemID},
-                );
-
-                # set classes
-                if ( $Menus{$Menu}->{Target} ) {
-
-                    if ( $Menus{$Menu}->{Target} eq 'PopUp' ) {
-                        $Menus{$Menu}->{MenuClass} = 'AsPopup';
-                    }
-                    elsif ( $Menus{$Menu}->{Target} eq 'Back' ) {
-                        $Menus{$Menu}->{MenuClass} = 'HistoryBack';
-                    }
-
-                }
-
-                # run module
-                $Counter = $Object->Run(
-                    %Param,
-                    ConfigItem => $ConfigItem,
-                    Counter    => $Counter,
-                    Config     => $Menus{$Menu},
-                    MenuID     => $Menu,
-                );
-            }
-            else {
-                return $LayoutObject->FatalError();
-            }
-        }
+    if ($ConfigObject->Get('CustomerFrontend::Module')->{CustomerITSMConfigItemPrint}) {
+        $LayoutObject->Block(
+            Name => 'ConfigItemPrint',
+            Data => {
+                ConfigItemID  => $ConfigItemID,
+                VersionID     => $VersionID,
+            },
+        );
     }
 # EO ITSMConfigItemCustomerPrint
+
     # set incident signal
     my %InciSignals = (
         Translatable('operational') => 'greenled',

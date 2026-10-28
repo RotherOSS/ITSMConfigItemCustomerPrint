@@ -15,5 +15,7 @@
         <File Permission="660" Location="Custom/Kernel/Output/HTML/Templates/Standard/CustomerITSMConfigItemZoom.tt" />
         <File Permission="660" Location="Kernel/Config/Files/XML/ITSMConfigItemCustomerPrint.xml" />
         <File Permission="660" Location="Kernel/Modules/CustomerITSMConfigItemPrint.pm" />
+        <File Permission="660" Location="var/httpd/htdocs/skins/Customer/default/css/ITSM.Customer.ConfigItemPrint.css" />
+        <File Permission="660" Location="var/httpd/htdocs/js/ITSM.Customer.ConfigItem.Print.js" />
     </Filelist>
 </otobo_package>
