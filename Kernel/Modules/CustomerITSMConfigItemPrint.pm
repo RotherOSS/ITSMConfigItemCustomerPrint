@@ -696,7 +696,7 @@ sub _GetCISections {
 
         # Interfaces is optional, effectively default to [ 'Agent' ]
         if ( $Page->{Interfaces} ) {
-            next PAGE unless any { $_ eq 'Agent' } $Page->{Interfaces}->@*;
+            next PAGE unless any { $_ eq 'Customer' } $Page->{Interfaces}->@*;
         }
 
         if ( $Page->{Groups} ) {
@@ -926,15 +926,10 @@ sub _PDFOutputDFOutput {
             DynamicFieldConfig => $DynamicField,
             Value              => $Param{ConfigItem}{ 'DynamicField_' . $DFName },
             LayoutObject       => $LayoutObject,
+            HTMLOutput         => 0
         );
 
         my $Value = $DisplayValue->{Value};
-
-        # replace newlines with <br/> (fix for bug# 5928)
-        $Value =~ s{ \n }{<br/>}gxms;
-
-        # convert value to ascii
-        $Value = $Kernel::OM->Get('Kernel::System::HTMLUtils')->ToAscii( String => $Value );
 
         # new row
         my $NewRow = {
