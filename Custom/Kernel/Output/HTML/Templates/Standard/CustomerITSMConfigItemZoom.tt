@@ -86,19 +86,21 @@
 [% RenderBlockEnd("Versions") %]
 # Rother OSS / ITSMConfigItemCustomerPrint
 [% RenderBlockStart("FurtherActionsMenu") %]
-                <i class="ooofo ooofo-more_v"></i>
-                <div id='oooMore' class='oooWidget'>
-                    <div class='oooWHead'>
-                        <h2>[% Translate('Further actions') | html %]</h2>
-                        <i id="FurtherActionsX" class='ooofo ooofo-close oooClose'></i>
-                    </div>
+                <div id="FurtherActionsContainer">
+                    <i class="ooofo ooofo-more_v"></i>
+                    <div id='oooMore' class='oooWidget'>
+                        <div class='oooWHead'>
+                            <h2>[% Translate('Further actions') | html %]</h2>
+                            <i id="FurtherActionsX" class='ooofo ooofo-close oooClose'></i>
+                        </div>
 [% RenderBlockStart("FurtherAction") %]
-                    <div class="oooSection">
-                        <a href="[% Env("Baselink") %][% Data.FurtherAction.URI | Interpolate %]" class="[% Data.FurtherAction.LinkClass | html %]" title="[% Translate(Data.FurtherAction.Description) | html %]">
-                            <i class="[% Data.FurtherAction.IconClass | html %]"></i><span>[% Translate(Data.FurtherAction.Action) | html %]</span>
-                        </a>
-                    </div>
+                        <div class="oooSection">
+                            <a href="[% Env("Baselink") %][% Data.FurtherAction.URI | Interpolate %]" class="[% Data.FurtherAction.LinkClass | html %]" title="[% Translate(Data.FurtherAction.Description) | html %]">
+                                <i class="[% Data.FurtherAction.IconClass | html %]"></i><span>[% Translate(Data.FurtherAction.Action) | html %]</span>
+                            </a>
+                        </div>
 [% RenderBlockEnd("FurtherAction") %]
+                    </div>
                 </div>
 [% RenderBlockEnd("FurtherActionsMenu") %]
 # EO ITSMConfigItemCustomerPrint

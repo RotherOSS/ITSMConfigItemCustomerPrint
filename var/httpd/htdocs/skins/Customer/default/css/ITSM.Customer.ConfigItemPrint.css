@@ -17,7 +17,11 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     display: block !important;
 }
 
-.ooofo-more_v {
+#ActionRow:has(> div#FurtherActionsContainer) {
+    grid-template-columns: 1fr auto auto auto;
+}
+
+#FurtherActionsContainer {
     margin-top: 8px;
     margin-left: 12px;
     cursor: pointer;
