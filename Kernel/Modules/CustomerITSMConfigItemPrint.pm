@@ -694,7 +694,8 @@ sub _GetCISections {
     PAGE:
     for my $Page ( $Definition->{DefinitionRef}{Pages}->@* ) {
 
-        # Interfaces is optional, effectively default to [ 'Agent' ]
+        # Customer interface spec is mandatory, by default give no permission
+        next PAGE unless $Page->{Interfaces};
         if ( $Page->{Interfaces} ) {
             next PAGE unless any { $_ eq 'Customer' } $Page->{Interfaces}->@*;
         }

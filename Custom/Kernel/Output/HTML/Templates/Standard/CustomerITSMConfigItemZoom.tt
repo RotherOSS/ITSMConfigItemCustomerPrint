@@ -91,7 +91,7 @@
                     <div id='oooMore' class='oooWidget'>
                         <div class='oooWHead'>
                             <h2>[% Translate('Further actions') | html %]</h2>
-                            <i id="FurtherActionsX" class='ooofo ooofo-close oooClose'></i>
+                            <i id="FurtherActionsClose" class='ooofo ooofo-close oooClose'></i>
                         </div>
 [% RenderBlockStart("FurtherAction") %]
                         <div class="oooSection">

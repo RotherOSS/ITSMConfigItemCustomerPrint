@@ -517,61 +517,6 @@ sub Run {
         my $Total = scalar @OriginalViewableConfigItems;
 
 # Rother OSS / ITSMConfigItemCustomerPrint
-#
-#        my $StartHit = $ParamObject->GetParam( Param => 'StartHit' ) || 1;
-#
-#        my @ViewableConfigItems = $ConfigItemObject->ConfigItemSearch(
-#            %SearchConfig,
-#            Limit  => $StartHit + $PageShown - 1,
-#            Result => 'ARRAY',
-#        );
-#
-#        %PageNav = $LayoutObject->PageNavBar(
-#            Limit     => 10000,
-#            StartHit  => $StartHit,
-#            PageShown => $PageShown,
-#            AllHits   => scalar @OriginalViewableConfigItems,
-#            Action    => 'Action=CustomerITSMConfigItemSearch',
-#            Link      => $LinkPage,
-#            IDPrefix  => 'CustomerITSMConfigItemSearch',
-#        );
-#
-#        # TODO Maybe there is a more elegant way to do this?
-#        $Self->{Filter}  = $Filter;
-#        $Self->{Filters} = \%Filters;
-#
-#        # show config items
-#        my $ConfigItemListHTML = $LayoutObject->ITSMConfigItemListShow(
-#            Filter                => $Filter,
-#            ConfigItemIDs         => \@ViewableConfigItems,
-#            OriginalConfigItemIDs => \@OriginalViewableConfigItems,
-#            Action                => $Self->{Action},
-#            LinkPage              => $LinkPage,
-#            LinkSort              => $LinkSort,
-#            EnableColumnFilter    => 0,
-#            View                  => $View,
-#            Total                 => $Total,
-#            OrderBy               => $OrderBy,
-#            SortBy                => $SortBy,
-#            Env                   => $Self,
-#            Frontend              => 'Customer',
-#
-#            # do not print the result earlier, but return complete content
-#            Output => 1,
-#        );
-#
-#        $LayoutObject->Block(
-#            Name => 'SearchResult',
-#            Data => {
-#                ITSMConfigItemListHTML => $ConfigItemListHTML,
-#            },
-#        );
-#
-#        if ( defined $ConfigObject->Get("CustomerFrontend::Module")->{"CustomerITSMConfigItemSearch"} ) {
-#            $LayoutObject->Block(
-#                Name => 'SearchBox',
-#            );
-#        }
 
         # CSV/Excel output
         if (
@@ -607,15 +552,6 @@ sub Run {
 
             CONFIGITEMID:
             for my $ConfigItemID (@OriginalViewableConfigItems) {
-
-                # check for access rights
-                my $HasAccess = $ConfigItemObject->CustomerPermission(
-                    ConfigItemID => $ConfigItemID,
-                    UserID => $Self->{UserID},
-                    LogNo        => 1,
-                );
-
-                next CONFIGITEMID if !$HasAccess;
 
                 # get version
                 my $LastVersion = $ConfigItemObject->ConfigItemGet(
@@ -745,7 +681,7 @@ sub Run {
         }
 
         # print PDF output
-        elsif ( $GetParam{ResultForm} eq 'Print' ) {
+        if ( $GetParam{ResultForm} eq 'Print' ) {
 
             my @PDFData;
 
@@ -754,15 +690,6 @@ sub Run {
 
             CONFIGITEMID:
             for my $ConfigItemID (@OriginalViewableConfigItems) {
-
-                # check for access rights
-                my $HasAccess = $ConfigItemObject->CustomerPermission(
-                    ConfigItemID => $ConfigItemID,
-                    UserID => $Self->{UserID},
-                    LogNo        => 1,
-                );
-
-                next CONFIGITEMID if !$HasAccess;
 
                 # get version
                 my $LastVersion = $ConfigItemObject->ConfigItemGet(
@@ -918,63 +845,61 @@ sub Run {
                 Type        => 'inline',
             );
         }
-        else {
-            my $StartHit = $ParamObject->GetParam( Param => 'StartHit' ) || 1;
-
-            my @ViewableConfigItems = $ConfigItemObject->ConfigItemSearch(
-                %SearchConfig,
-                Limit  => $StartHit + $PageShown - 1,
-                Result => 'ARRAY',
-            );
-
-            %PageNav = $LayoutObject->PageNavBar(
-                Limit     => 10000,
-                StartHit  => $StartHit,
-                PageShown => $PageShown,
-                AllHits   => scalar @OriginalViewableConfigItems,
-                Action    => 'Action=CustomerITSMConfigItemSearch',
-                Link      => $LinkPage,
-                IDPrefix  => 'CustomerITSMConfigItemSearch',
-            );
-
-            # TODO Maybe there is a more elegant way to do this?
-            $Self->{Filter}  = $Filter;
-            $Self->{Filters} = \%Filters;
-
-            # show config items
-            my $ConfigItemListHTML = $LayoutObject->ITSMConfigItemListShow(
-                Filter                => $Filter,
-                ConfigItemIDs         => \@ViewableConfigItems,
-                OriginalConfigItemIDs => \@OriginalViewableConfigItems,
-                Action                => $Self->{Action},
-                LinkPage              => $LinkPage,
-                LinkSort              => $LinkSort,
-                EnableColumnFilter    => 0,
-                View                  => $View,
-                Total                 => $Total,
-                OrderBy               => $OrderBy,
-                SortBy                => $SortBy,
-                Env                   => $Self,
-                Frontend              => 'Customer',
-
-                # do not print the result earlier, but return complete content
-                Output => 1,
-            );
-
-            $LayoutObject->Block(
-                Name => 'SearchResult',
-                Data => {
-                    ITSMConfigItemListHTML => $ConfigItemListHTML,
-                },
-            );
-
-            if ( defined $ConfigObject->Get("CustomerFrontend::Module")->{"CustomerITSMConfigItemSearch"} ) {
-                $LayoutObject->Block(
-                    Name => 'SearchBox',
-                );
-            }
-        }
 # EO ITSMConfigItemCustomerPrint
+        my $StartHit = $ParamObject->GetParam( Param => 'StartHit' ) || 1;
+
+        my @ViewableConfigItems = $ConfigItemObject->ConfigItemSearch(
+            %SearchConfig,
+            Limit  => $StartHit + $PageShown - 1,
+            Result => 'ARRAY',
+        );
+
+        %PageNav = $LayoutObject->PageNavBar(
+            Limit     => 10000,
+            StartHit  => $StartHit,
+            PageShown => $PageShown,
+            AllHits   => scalar @OriginalViewableConfigItems,
+            Action    => 'Action=CustomerITSMConfigItemSearch',
+            Link      => $LinkPage,
+            IDPrefix  => 'CustomerITSMConfigItemSearch',
+        );
+
+        # TODO Maybe there is a more elegant way to do this?
+        $Self->{Filter}  = $Filter;
+        $Self->{Filters} = \%Filters;
+
+        # show config items
+        my $ConfigItemListHTML = $LayoutObject->ITSMConfigItemListShow(
+            Filter                => $Filter,
+            ConfigItemIDs         => \@ViewableConfigItems,
+            OriginalConfigItemIDs => \@OriginalViewableConfigItems,
+            Action                => $Self->{Action},
+            LinkPage              => $LinkPage,
+            LinkSort              => $LinkSort,
+            EnableColumnFilter    => 0,
+            View                  => $View,
+            Total                 => $Total,
+            OrderBy               => $OrderBy,
+            SortBy                => $SortBy,
+            Env                   => $Self,
+            Frontend              => 'Customer',
+
+            # do not print the result earlier, but return complete content
+            Output => 1,
+        );
+
+        $LayoutObject->Block(
+            Name => 'SearchResult',
+            Data => {
+                ITSMConfigItemListHTML => $ConfigItemListHTML,
+            },
+        );
+
+        if ( defined $ConfigObject->Get("CustomerFrontend::Module")->{"CustomerITSMConfigItemSearch"} ) {
+            $LayoutObject->Block(
+                Name => 'SearchBox',
+            );
+        }
     }
     elsif ( !$Self->{Subaction} ) {
 
