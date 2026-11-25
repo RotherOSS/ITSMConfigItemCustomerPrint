@@ -35,13 +35,15 @@ Usage
 
 To print a Configuration Item, click the three-dot menu next to the **Version** field and select the **Print** option.
 
- .. figure:: images/icon.png
-    :scale: 40%
-    :alt: Click the three-dot menu next to the Version field
+.. figure:: images/icon.png
+   :scale: 20%
+   :align: center
+   :alt: Click the three-dot menu next to the Version field
 
- .. figure:: images/print.png
-    :scale: 40%
-    :alt: Select the printing option by clicking the three-dot menu next to the Version field
+.. figure:: images/print.png
+   :scale: 20%
+   :align: center
+   :alt: Select the printing option by clicking the three-dot menu next to the Version field
 
 **Exporting Configuration Item Search Results**
 
@@ -51,9 +53,10 @@ After performing a Configuration Item search, use the export options to choose y
 - **CSV** – to download the search results as a CSV file.
 - **Print / PDF** – to print the search results or save them as a PDF document.
 
- .. figure:: images/output.png
-    :scale: 40%
-    :alt: Select the output option
+.. figure:: images/output.png
+   :scale: 20%
+   :align: center
+   :alt: Select the output option
 
 
 Setup
