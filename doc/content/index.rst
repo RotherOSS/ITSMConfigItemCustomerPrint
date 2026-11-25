@@ -41,7 +41,7 @@ To print a Configuration Item, click the three-dot menu next to the **Version** 
 
  .. figure:: images/print.png
     :scale: 40%
-    :alt: Select the printing optionClick the three-dot menu next to the Version field
+    :alt: Select the printing option by clicking the three-dot menu next to the Version field
 
 **Exporting Configuration Item Search Results**
 
@@ -55,17 +55,18 @@ After performing a Configuration Item search, use the export options to choose y
     :scale: 40%
     :alt: Select the output option
 
+
 Setup
 -----
-**ITSMConfigItem::Frontend::CustomerITSMConfigItemSearch###OutputSelection`**:
+**ITSMConfigItem::Frontend::CustomerITSMConfigItemSearch###OutputSelection**:
 
 Enables the selection of output formats for Configuration Item search results in the Customer Interface.
 
-**ITSMConfigItem::Frontend::CustomerITSMConfigItemSearch###SearchCSVData`**:
+**ITSMConfigItem::Frontend::CustomerITSMConfigItemSearch###SearchCSVData**:
 
 Defines the standard Configuration Item attributes included when exporting search results to CSV.
 
-**ITSMConfigItem::Frontend::CustomerITSMConfigItemSearch###SearchCSVDynamicField`**:
+**ITSMConfigItem::Frontend::CustomerITSMConfigItemSearch###SearchCSVDynamicField**:
 
 Defines the dynamic fields included when exporting Configuration Item search results to CSV.
 
