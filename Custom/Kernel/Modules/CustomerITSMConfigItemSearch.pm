@@ -4,7 +4,7 @@
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
 # Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
 # --
-# $origin: otobo - e8262582c4decde94ae52c8e116a79a74dbac6f3 - Kernel/Modules/CustomerITSMConfigItemSearch.pm
+# $origin:  - 72051e11df131295b5de76c41534c49712cae4a4 - Kernel/Modules/CustomerITSMConfigItemSearch.pm
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -38,6 +38,12 @@ sub new {
     # allocate new hash for object
     my $Self = {%Param};
     bless( $Self, $Type );
+
+    # get form id
+    $Self->{FormID} = $Kernel::OM->Get('Kernel::System::Web::FormCache')->PrepareFormID(
+        ParamObject  => $Kernel::OM->Get('Kernel::System::Web::Request'),
+        LayoutObject => $Kernel::OM->Get('Kernel::Output::HTML::Layout'),
+    );
 
     return $Self;
 }
@@ -106,6 +112,15 @@ sub Run {
     }
 
     push @{ $Self->{DynamicField} }, @SetInnerFields;
+
+    # populate all configured dynamic fields as ACL-visible
+    my %Visibility = map { ( "DynamicField_$_->{Name}" => 1 ) } $Self->{DynamicField}->@*;
+    $Kernel::OM->Get('Kernel::System::Cache')->Set(
+        Type  => 'HiddenFields',
+        Key   => $Self->{FormID},
+        Value => {%Visibility},
+        TTL   => 60 * 20,           # 20 min
+    );
 
     # build NavigationBar & to get the output faster!
     my $Refresh = '';
@@ -200,6 +215,15 @@ sub Run {
 
     my %PageNav;
     if ( $Self->{Subaction} eq 'SearchAction' ) {
+
+        # delete hidden fields cache
+        $Kernel::OM->Get('Kernel::System::Cache')->Delete(
+            Type => 'HiddenFields',
+            Key  => $Self->{FormID},
+        );
+
+        # remove all form data
+        $Kernel::OM->Get('Kernel::System::Web::FormCache')->FormIDRemove( FormID => $Self->{FormID} );
 
         my $SortBy = $ParamObject->GetParam( Param => 'SortBy' )
             || $Config->{'SortBy::Default'}
@@ -459,7 +483,7 @@ sub Run {
         # NOTE this overwrites previously set search params for the configured dynamic fields
         if ( $PermissionConditionConfig->{CustomerCompanyDynamicField} ) {
             $SearchConfig{"DynamicField_$PermissionConditionConfig->{CustomerCompanyDynamicField}"} = {
-                Equals => $Self->{CustomerID},
+                Equals => $Self->{UserCustomerID},
             };
         }
         if ( $PermissionConditionConfig->{CustomerUserDynamicField} ) {
@@ -858,7 +882,7 @@ sub Run {
             Limit     => 10000,
             StartHit  => $StartHit,
             PageShown => $PageShown,
-            AllHits   => scalar @OriginalViewableConfigItems,
+            AllHits   => scalar @ViewableConfigItems,
             Action    => 'Action=CustomerITSMConfigItemSearch',
             Link      => $LinkPage,
             IDPrefix  => 'CustomerITSMConfigItemSearch',
@@ -948,6 +972,9 @@ sub Run {
 
         $LayoutObject->Block(
             Name => 'SearchForm',
+            Data => {
+                FormID => $Self->{FormID},
+            },
         );
 
         my %Defaults;
